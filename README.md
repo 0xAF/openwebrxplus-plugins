@@ -176,6 +176,8 @@ The sample [`init.js`](receiver/init.js.sample) includes commented-out lines for
 |[spider](https://github.com/Acuantico/owrx-spider)|DX cluster spots (telnet or MQTT) on the waterfall; a companion service keeps one cluster connection on the server and has its own configuration page|
 |[toolbox](https://github.com/G4EA5/openwebrx-toolbox)|Radio Toolbox: band/range survey, Explore, Identify, Log, Watch, peaks, bookmarks, audio clips, DX cluster and satellites for OpenWebRX+ ([G4EA5](#contributors))|
 |[ctcss_decoder](https://github.com/TOLYANDR/CTCSS-Decoder-Plugin-OpenWebRX-)|Detect CTCSS tones in the receiver audio with live tone display, stable LOCK, AUTO SQL and last-tone memory|
+|[notch_filter](https://github.com/VE6DHE/openwebrx-plugins/tree/main/receiver/notch_filter)|Client-side audio notch: manual, Auto (tone-tracking) and Comb mode that removes a whole row of evenly spaced whine/buzz tones ([VE6DHE](#contributors))|
+|[rig_sync](https://github.com/VE6DHE/openwebrx-plugins/tree/main/receiver/rig_sync)|Sync a real transceiver's frequency and mode with the receiver via Hamlib (Follow or Two-way); needs the companion rig_bridge service ([VE6DHE](#contributors))|
 
 <!-- plugins:thirdparty:end -->
 
@@ -278,6 +280,7 @@ A: Receiver sections need a current OpenWebRX+ version. Update OpenWebRX+.
 - [UB1AON](https://github.com/UB1AON)
 - [René Jaun](https://github.com/the-swissionary)
 - [G4EA5](https://github.com/G4EA5)
+- [VE6DHE](https://github.com/VE6DHE)
 
 ---
 
