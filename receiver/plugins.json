@@ -326,6 +326,21 @@
 			"homepage": "https://github.com/TOLYANDR/CTCSS-Decoder-Plugin-OpenWebRX-",
 			"url": "https://0xaf.github.io/openwebrxplus-plugins/receiver/ctcss_decoder/ctcss_decoder.js",
 			"description": "Detect CTCSS tones in the receiver audio with live tone display, stable LOCK, AUTO SQL and last-tone memory"
+		},
+		{
+			"id": "notch_filter",
+			"category": "thirdparty",
+			"homepage": "https://github.com/VE6DHE/openwebrx-plugins/tree/main/receiver/notch_filter",
+			"url": "https://cdn.jsdelivr.net/gh/VE6DHE/openwebrx-plugins@main/receiver/notch_filter/notch_filter.js",
+			"description": "Client-side audio notch: manual, Auto (tone-tracking) and Comb mode that removes a whole row of evenly spaced whine/buzz tones",
+			"author": "VE6DHE"
+		},
+		{
+			"id": "rig_sync",
+			"category": "thirdparty",
+			"homepage": "https://github.com/VE6DHE/openwebrx-plugins/tree/main/receiver/rig_sync",
+			"description": "Sync a real transceiver's frequency and mode with the receiver via Hamlib (Follow or Two-way); needs the companion rig_bridge service",
+			"author": "VE6DHE"
 		}
 	]
 }
