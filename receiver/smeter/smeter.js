@@ -363,6 +363,10 @@ Plugins.smeter = {
                         <div id="smeter-bar-white" style="position: absolute; left: 0; top: 0; height: 100%; width: 0%;"></div>
                         <div id="smeter-bar-red" style="position: absolute; left: ${s9Pos}%; top: 0; height: 100%; background: #f44; width: 0%;"></div>
                     </div>
+                    <div style="height: 4px; position: relative;">
+                        <div id="smeter-squelch-line" style="position: absolute; left: 0; top: 1px; width: 0; height: 2px; background: #f44; display: none; pointer-events: none;"></div>
+                        <div id="smeter-squelch-marker" style="position: absolute; left: 0; top: 0; width: 2px; height: 100%; background: #f44; display: none; pointer-events: none;"></div>
+                    </div>
                 </div>
                 <div id="smeter-dbm-text" style="min-width: 45px; text-align: right; font-size: 11px; font-weight: bold; margin-left: 8px; display: none;"></div>
             </div>
@@ -381,6 +385,8 @@ Plugins.smeter = {
         // Cache UI elements to avoid repeated DOM queries in the update loop
         this.ui.barWhite = $('#smeter-bar-white');
         this.ui.barRed = $('#smeter-bar-red');
+        this.ui.squelchLine = $('#smeter-squelch-line');
+        this.ui.squelchMarker = $('#smeter-squelch-marker');
         this.ui.text = $('#smeter-text');
         this.ui.dbmText = $('#smeter-dbm-text');
 
@@ -1167,6 +1173,32 @@ Plugins.smeter = {
     },
 
     render: function(dbm) {
+        var ctx = this.getBandContext();
+        var visS0 = -127;
+        var visS9 = -73;
+        var visMax = -13;
+        var visTotal = visMax - visS0;
+        var s9Pos = ((visS9 - visS0) / visTotal) * 100;
+
+        var slider = $('#openwebrx-panel-receiver .openwebrx-squelch-slider');
+        var squelch = slider && slider.length ? parseFloat(slider.val()) : NaN;
+        if (slider && slider.length && isFinite(squelch)) {
+            var squelchDbm = (squelch * ctx.lin) + ctx.cal;
+            var squelchPercent;
+            if (squelchDbm < ctx.s9Ref) {
+                squelchPercent = ((squelchDbm - ctx.s0Ref) / (ctx.s9Ref - ctx.s0Ref)) * s9Pos;
+            } else {
+                squelchPercent = s9Pos + ((squelchDbm - ctx.s9Ref) / 60) * (100 - s9Pos);
+            }
+            squelchPercent = Math.max(0, Math.min(100, squelchPercent));
+            var squelchColor = this.getRawSignalLevel() >= squelch ? '#22ff2f' : '#008908';
+            this.ui.squelchLine.css({ width: squelchPercent + '%', backgroundColor: squelchColor }).show();
+            this.ui.squelchMarker.css({ left: squelchPercent + '%', backgroundColor: squelchColor }).show();
+        } else {
+            this.ui.squelchLine.hide();
+            this.ui.squelchMarker.hide();
+        }
+
         // If we still have the start value, show "WAIT"
         if (dbm <= -900) {
             this.ui.text.text("WAIT...");
@@ -1176,7 +1208,6 @@ Plugins.smeter = {
             return;
         }
 
-        var ctx = this.getBandContext();
         var s9Ref = ctx.s9Ref;
         var s0Ref = ctx.s0Ref;
 
@@ -1198,12 +1229,6 @@ Plugins.smeter = {
         // Calculate Bar Width
         // Visual constants from createUI (Standard HF layout for the background ticks)
         // -127 (S0) to -13 (S9+60). S9 is -73.
-        var visS0 = -127;
-        var visS9 = -73;
-        var visMax = -13;
-        var visTotal = visMax - visS0; // 114
-        
-        var s9Pos = ((visS9 - visS0) / visTotal) * 100; // ~47.37%
 
         var widthPercent = 0;
 
