@@ -4,7 +4,7 @@ title: "OpenWebRX+ Receiver Plugin: S-Meter"
 permalink: /receiver/smeter
 ---
 
-This `receiver` plugin adds a new or replaces the default S-meter with a high-resolution, graphical bar display. It automatically switches between HF and VHF/UHF standards and offers extensive customization options via a built-in menu.
+This `receiver` plugin adds a new or replaces the default S-meter with a high-resolution, graphical bar display. It automatically switches between HF and VHF/UHF standards and offers extensive customization options via a built-in menu. A thin line below the meter bar shows the current squelch threshold, using the same green colors as the OpenWebRX+ squelch control.
 
 ## Preview
 
